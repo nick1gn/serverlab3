@@ -1,0 +1,14 @@
+# Зависимости
+node_modules/
+
+# Сборка проекта
+dist/
+dist-ssr/
+build/
+
+# Логи и системные файлы
+logs/
+*.log
+npm-debug.log*
+.DS_Store
+.env
