@@ -1,14 +1,24 @@
-
 <!doctype html>
 <html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Сервис сортировки строковых массивов">
-    <title>String Sorter — Лабораторная №3</title>
-</head>
-<body>
-    <div id="app"></div>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Сортировка строк — ЛР №3, вариант 9</title>
+  </head>
+  <body>
+    <h1>Сортировка строк</h1>
+    <p>Лабораторная работа №3, вариант 9. Каждая строка — отдельный элемент массива.</p>
+
+    <textarea id="input" rows="8" placeholder="груша&#10;яблоко&#10;апельсин&#10;банан"></textarea>
+    <br />
+    <button id="sort">Отсортировать</button>
+    <button id="clear">Очистить</button>
+
+    <h2>Результат</h2>
+    <ol id="result"></ol>
+    <p id="error"></p>
+
     <script type="module" src="/src/main.ts"></script>
-</body>
+  </body>
 </html>

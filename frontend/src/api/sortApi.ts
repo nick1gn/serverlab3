@@ -1,29 +1,29 @@
-
 export interface SortResponse {
-    success: boolean;
-    algorithm?: string;
-    input?: string[];
-    sorted?: string[];
-    count?: number;
-    error?: string;
+  success: boolean;
+  algorithm: string;
+  input: string[];
+  sorted: string[];
+  count: number;
 }
 
-const API_URL = "http://localhost:3000/api/sort";
-
 export async function sortStrings(items: string[]): Promise<SortResponse> {
-    const response = await fetch(API_URL, {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json"
-        },
-        body: JSON.stringify({ items })
+  let response: Response;
+  try {
+    response = await fetch("/api/sort", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ items }),
     });
+  } catch {
+    throw new Error("Сервер недоступен. Запустите backend на http://localhost:3000.");
+  }
 
-    const data: SortResponse = await response.json();
+  const data = (await response.json().catch(() => null)) as
+    | (SortResponse & { error?: string })
+    | null;
 
-    if (!response.ok) {
-        throw new Error(data.error || "Ошибка сервера");
-    }
-
-    return data;
+  if (!response.ok || !data) {
+    throw new Error(data?.error ?? `Ошибка сервера (HTTP ${response.status}).`);
+  }
+  return data;
 }
